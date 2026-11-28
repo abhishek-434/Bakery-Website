@@ -313,6 +313,27 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCart();
     checkoutConfirmation.textContent = `Thank you! Your bakery order has been placed and will be ${modeLabel}.`;
     checkoutConfirmation.classList.remove('hidden');
+
+    const tracker = document.getElementById('order-tracker');
+    const trackerBar = document.getElementById('tracker-bar');
+    const step2 = document.getElementById('step-2');
+    const step3 = document.getElementById('step-3');
+    if (tracker && trackerBar && step2 && step3) {
+      step3.textContent = fulfillmentMode === 'pickup' ? '3. Ready for Pickup' : '3. On the Way';
+      tracker.classList.remove('hidden');
+      trackerBar.style.width = '33%';
+      step2.classList.replace('text-bakery', 'text-muted');
+      step3.classList.replace('text-bakery', 'text-muted');
+      setTimeout(() => {
+        trackerBar.style.width = '68%';
+        step2.classList.replace('text-muted', 'text-bakery');
+      }, 900);
+      setTimeout(() => {
+        trackerBar.style.width = '100%';
+        step3.classList.replace('text-muted', 'text-bakery');
+      }, 2100);
+    }
+
     showToast('Order placed! Fresh bakes on the way.');
   });
 
@@ -480,6 +501,51 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   renderTestimonials(0);
+
+  /* =========================================
+     4b. Customer Review Submission Modal
+  ========================================= */
+  const reviewModal = document.getElementById('review-modal');
+  const reviewOpenBtn = document.getElementById('review-open-btn');
+  const reviewCloseBtn = document.getElementById('review-close-btn');
+  const reviewForm = document.getElementById('review-form');
+
+  function closeReviewModal() {
+    reviewModal?.classList.add('hidden');
+    reviewModal?.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  reviewOpenBtn?.addEventListener('click', () => {
+    reviewModal?.classList.remove('hidden');
+    reviewModal?.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  });
+
+  reviewCloseBtn?.addEventListener('click', closeReviewModal);
+  reviewModal?.addEventListener('click', (e) => {
+    if (e.target === reviewModal) closeReviewModal();
+  });
+
+  reviewForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('review-name').value.trim();
+    const city = document.getElementById('review-city').value.trim();
+    const quote = document.getElementById('review-quote').value.trim();
+    if (!name || !city || !quote) return;
+
+    testimonialSets[0].unshift({
+      name,
+      location: city,
+      quote,
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+    });
+    testimonialSets[0] = testimonialSets[0].slice(0, 3);
+    renderTestimonials(0);
+    reviewForm.reset();
+    closeReviewModal();
+    showToast('Thank you! Your review is now live.');
+  });
 
   /* =========================================
      5. Watch Video Modal

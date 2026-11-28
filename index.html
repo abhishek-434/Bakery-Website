@@ -412,7 +412,8 @@
         <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
           <!-- Product 1 -->
           <article data-category="pastries" class="product-card bg-white rounded-2xl p-4 pb-5 shadow-soft border border-divider/60 hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 flex flex-col text-center">
-            <div class="aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-cream">
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-cream">
+              <span class="absolute top-2.5 left-2.5 z-10 bg-espresso/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Bestseller</span>
               <img
                 src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80"
                 alt="Golden flaky Butter Croissant"
@@ -723,6 +724,13 @@
           <button type="button" data-slide="0" aria-label="Show testimonials set 1" class="testimonial-dot active w-8 h-2.5 rounded-full bg-bakery transition-all"></button>
           <button type="button" data-slide="1" aria-label="Show testimonials set 2" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-divider hover:bg-bakery/50 transition-all"></button>
           <button type="button" data-slide="2" aria-label="Show testimonials set 3" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-divider hover:bg-bakery/50 transition-all"></button>
+        </div>
+
+        <div class="text-center mt-6">
+          <button id="review-open-btn" type="button" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-espresso hover:text-bakery border border-divider hover:border-bakery px-5 py-2 rounded-full transition-colors">
+            <i data-lucide="message-square-plus" class="w-4 h-4 text-bakery"></i>
+            <span>Write a Review</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1086,7 +1094,7 @@
             <h3 class="font-heading font-extrabold text-2xl text-white mb-2">Opening Hours &amp; Pickup</h3>
             <p class="text-white/75 text-sm mb-6">Stop by for warm morning pastries or pick up your online order fresh from the oven.</p>
 
-            <div class="space-y-3 text-sm border-y border-white/15 py-5 mb-6">
+            <div class="space-y-3 text-sm border-y border-white/15 py-4 mb-5">
               <div class="flex items-center justify-between">
                 <span class="text-white/80">Monday – Friday</span>
                 <span class="font-semibold text-white">7:00 AM – 8:00 PM</span>
@@ -1099,6 +1107,16 @@
                 <span class="text-white/80">Location</span>
                 <span class="font-semibold text-bakery">123 Sweet Street, NY</span>
               </div>
+            </div>
+
+            <!-- Interactive Map Embed -->
+            <div class="rounded-2xl overflow-hidden border border-white/15 mb-5 h-36 bg-espresso-deep">
+              <iframe
+                title="Bakery.com Location Map"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-74.012%2C40.710%2C-73.992%2C40.722&amp;layer=mapnik"
+                class="w-full h-full border-0"
+                loading="lazy"
+              ></iframe>
             </div>
 
             <a href="#menu" class="w-full inline-flex items-center justify-center gap-2 bg-bakery hover:bg-bakery-hover text-white font-semibold text-sm py-3 rounded-full transition-colors">
@@ -1312,6 +1330,18 @@
         <p id="checkout-confirmation" class="hidden mt-3 text-center text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
           Thank you! Your bakery order has been placed and is being freshly prepared.
         </p>
+
+        <!-- Live Order Status Stepper -->
+        <div id="order-tracker" class="hidden bg-white rounded-2xl p-3.5 border border-divider space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-semibold">
+            <span id="step-1" class="text-bakery">1. Confirmed</span>
+            <span id="step-2" class="text-muted">2. Baking Fresh</span>
+            <span id="step-3" class="text-muted">3. On the Way</span>
+          </div>
+          <div class="w-full h-1.5 bg-cream rounded-full overflow-hidden">
+            <div id="tracker-bar" class="h-full bg-bakery rounded-full transition-all duration-700 w-1/3"></div>
+          </div>
+        </div>
       </div>
     </aside>
   </div>
@@ -1410,6 +1440,33 @@
           <span>Submit Custom Request</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Write a Review Modal -->
+  <div id="review-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-deep/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl">
+      <div class="bg-espresso px-6 py-4 flex items-center justify-between">
+        <h3 class="font-heading font-bold text-lg text-white">Share Your Experience</h3>
+        <button id="review-close-btn" type="button" aria-label="Close Review Modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-bakery text-white flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="review-form" class="p-6 space-y-4">
+        <div>
+          <label for="review-name" class="block text-xs font-semibold text-ink mb-1">Your Name</label>
+          <input id="review-name" type="text" required placeholder="e.g. Alex Morgan" class="w-full px-3.5 py-2.5 rounded-xl border border-divider text-sm focus:outline-none focus:border-bakery" />
+        </div>
+        <div>
+          <label for="review-city" class="block text-xs font-semibold text-ink mb-1">City</label>
+          <input id="review-city" type="text" required placeholder="e.g. Brooklyn, NY" class="w-full px-3.5 py-2.5 rounded-xl border border-divider text-sm focus:outline-none focus:border-bakery" />
+        </div>
+        <div>
+          <label for="review-quote" class="block text-xs font-semibold text-ink mb-1">Your Review</label>
+          <textarea id="review-quote" rows="3" required placeholder="Tell us what you loved..." class="w-full px-3.5 py-2.5 rounded-xl border border-divider text-sm focus:outline-none focus:border-bakery"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-bakery hover:bg-bakery-hover text-white font-semibold text-sm py-3 rounded-full transition-colors">Submit Review</button>
       </form>
     </div>
   </div>
