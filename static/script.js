@@ -44,21 +44,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (introLoader && introVideo) {
-    introVideo.playbackRate = 2.0;
-    introVideo.addEventListener('ended', dismissIntro);
-    introVideo.addEventListener('error', dismissIntro);
     skipIntroBtn?.addEventListener('click', dismissIntro);
 
-    // Ensure playback starts; if blocked, dismiss quickly
-    const playPromise = introVideo.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        setTimeout(dismissIntro, 800);
-      });
-    }
+    if (typeof introVideo.play === 'function') {
+      introVideo.playbackRate = 2.0;
+      introVideo.addEventListener('ended', dismissIntro);
+      introVideo.addEventListener('error', dismissIntro);
 
-    // Fast 2.2s max intro duration
-    setTimeout(dismissIntro, 1300);
+      const playPromise = introVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          setTimeout(dismissIntro, 800);
+        });
+      }
+      setTimeout(dismissIntro, 1300);
+    } else {
+      introVideo.addEventListener('error', dismissIntro);
+      setTimeout(dismissIntro, 1200);
+    }
   } else {
     document.body.classList.remove('overflow-hidden');
   }
@@ -482,7 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         name: 'Noah Thomas',
         location: 'San Diego, USA',
-        quote: 'Always consistent, always fresh. Bakery.com never disappoints.',
+        quote: 'Always consistent, always fresh. Musafir Cafe & Bakery never disappoints.',
         avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80',
       },
     ],
@@ -598,7 +601,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderTestimonials(0);
       }
     })
-    .catch(() => {});
+    .catch(() => { });
 
   /* =========================================
      5. Watch Video Modal
@@ -797,7 +800,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     await postJSON('/api/newsletter/', { email });
-    newsletterMessage.textContent = 'Subscribed! Welcome to the Bakery.com sweet club.';
+    newsletterMessage.textContent = 'Subscribed! Welcome to the Musafir Cafe & Bakery sweet club.';
     newsletterMessage.classList.add('text-white');
     newsletterEmail.value = '';
     showToast('Successfully subscribed to our newsletter!');

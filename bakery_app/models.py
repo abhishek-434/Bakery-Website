@@ -2,7 +2,7 @@ from django.db import models
 
 
 class Order(models.Model):
-    """Stores customer cart orders placed on Bakery.com."""
+    """Stores customer cart orders placed on Musafir Cafe & Bakery."""
 
     items = models.JSONField(default=list)
     fulfillment_mode = models.CharField(max_length=20, default='delivery')
@@ -41,7 +41,7 @@ class CustomerReview(models.Model):
 
 
 class NewsletterSubscriber(models.Model):
-    """Stores email addresses subscribed to the Bakery.com newsletter."""
+    """Stores email addresses subscribed to the Musafir Cafe & Bakery newsletter."""
 
     email = models.EmailField(unique=True)
     created_at = models.DateTimeField(auto_now_add=True)

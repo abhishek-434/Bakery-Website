@@ -18,7 +18,7 @@ def _parse_json(request):
 
 @ensure_csrf_cookie
 def home(request):
-    """Render the Bakery.com single-page storefront."""
+    """Render the Musafir Cafe & Bakery single-page storefront."""
     return render(request, 'index.html')
 
 
