@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
       searchFeedback.textContent = `Found ${matchCount} matching item${matchCount > 1 ? 's' : ''} in our menu.`;
       firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
-      searchFeedback.textContent = `No menu items matched "${searchInput.value.trim()}". Try "croissant", "cupcake", "tart", or "cake".`;
+      searchFeedback.textContent = `No menu items matched "${searchInput.value.trim()}". Try "latte", "espresso", "croissant", or "cake".`;
     }
   });
 
@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <i data-lucide="shopping-bag" class="w-6 h-6"></i>
           </div>
           <p class="font-heading font-bold text-ink mb-1">Your cart is empty</p>
-          <p class="text-xs text-muted">Add some freshly baked treats from our menu!</p>
+          <p class="text-xs text-muted">Add some freshly brewed drinks or baked treats from our menu!</p>
         </div>
       `;
     } else {
@@ -669,9 +669,9 @@ document.addEventListener('DOMContentLoaded', () => {
     galleryExpanded = true;
     const extraPhotos = [
       {
-        src: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=85',
-        thumb: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
-        caption: 'Artisan Sourdough Loaves',
+        src: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=85',
+        thumb: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80',
+        caption: 'Artisan Espresso & Cafe Bar',
       },
       {
         src: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=85',
@@ -734,13 +734,13 @@ document.addEventListener('DOMContentLoaded', () => {
         'Use an offset spatula and a turntable for smooth sides, then finish with piped rosettes, fresh berries, or chocolate drip accents for an effortless patisserie look.',
       ],
     },
-    'cookie-recipe': {
-      title: 'Easy Cookie Recipe at Home',
+    'morning-brew': {
+      title: 'Pour-Over vs. Espresso: Your Morning Brew',
       date: 'Oct 15, 2024',
-      image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80',
+      image: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80',
       paragraphs: [
-        'Browned butter and a 2:1 ratio of brown sugar to white sugar give homemade chocolate chip cookies rich caramel notes and chewy centers.',
-        'Chill the dough for 30 minutes before baking at 350°F (175°C) for 10–12 minutes until the edges are golden and the centers are still soft.',
+        'Pour-over coffee highlights delicate floral and fruity notes from single-origin beans, making it the ideal companion for a buttery croissant or fruit tart.',
+        'Espresso delivers a rich, velvety crema and bold caramel body—perfect on its own or steamed with milk for our signature Caramel Latte and Classic Cappuccino.',
       ],
     },
   };
